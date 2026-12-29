@@ -1,4 +1,4 @@
-# ✈️ Engine Predictive Maintenance
+# Engine Predictive Maintenance
 
 **How many cycles does an aircraft engine have left before it fails?**
 An LSTM reads the last 30 cycles of sensor data and predicts the Remaining Useful Life (RUL).
