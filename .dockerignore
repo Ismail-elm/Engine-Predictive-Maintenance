@@ -1,0 +1,7 @@
+*
+!api/api.py
+!api/requirements.txt
+!dashboard/app.py
+!dashboard/requirements.txt
+!models/scaler.pkl
+!models/lstm_model.keras
