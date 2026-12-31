@@ -106,9 +106,9 @@ if predict_clicked:
                         )
 
                     st.caption(
-                        "Note: predictions tend to level off at around 160 cycles for engines "
-                        "in very good condition. A high prediction should therefore be read as "
-                        "\"high RUL\", with no precision beyond this level."
+                        "Note: the model was trained with a RUL capped at 140 cycles, because wear "
+                        "is not visible earlier. Its predictions level off at around 125 cycles, "
+                        "so a value close to this level means \"little visible wear\", not an exact count."
                     )
 
                 else:

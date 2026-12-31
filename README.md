@@ -12,15 +12,22 @@ An LSTM reads the last 30 cycles of sensor data and predicts the Remaining Usefu
 
 ## Results
 
-![RMSE by model](assets/results.png)
+| LSTM, official test set | RMSE, actual RUL | RMSE, capped RUL |
+|:---|:---:|:---:|
+| Last cycle of each engine | **14.2 cycles** | 14.1 cycles |
+| All cycles | 45.9 cycles | 19.9 cycles |
 
 <p align="center"><img src="assets/predictions.png" width="520" alt="LSTM predictions versus actual RUL"></p>
 
-> One prediction per engine at its last recorded cycle, on the 100 official test engines. The RUL is not capped, unlike in many publications.
+> The plot shows one prediction per engine at its last recorded cycle, on the 100 official test engines. The red line is a perfect prediction for a RUL capped at 140 cycles.
 
 ## The signal
 
 ![Sensor degradation of engine 1](assets/degradation.png)
+
+<p align="center"><img src="assets/wear.png" width="620" alt="Average sensor wear as failure approaches"></p>
+
+> Wear is barely visible more than 140 cycles before failure, so the model is trained with a RUL capped at 140. The cap was compared with 90, 110, 125 and no cap on the validation engines.
 
 ## Pipeline
 
@@ -42,7 +49,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     T[(Training file<br/>100 engines)] -->|80 engines| TR[Train]
-    T -->|20 engines| V[Validation<br/>early stopping]
+    T -->|20 engines| V[Validation<br/>early stopping, RUL cap]
     O[(Official test file<br/>100 other engines)] --> TE[Final evaluation]
 ```
 

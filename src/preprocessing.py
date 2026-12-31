@@ -25,19 +25,6 @@ def add_test_rul(df, rul):
     return df.drop(columns='final_RUL')
 
 
-def add_rolling_features(df, window=5):
-    """Rolling mean and standard deviation of each sensor, computed per engine."""
-    df = df.copy()
-    for col in SENSOR_COLS:
-        df[f'moving_average_{col}'] = df.groupby('unit_number')[col].transform(
-            lambda x: x.rolling(window=window, min_periods=1).mean())
-    for col in SENSOR_COLS:
-        df[f'rolling_std_{col}'] = df.groupby('unit_number')[col].transform(
-            lambda x: x.rolling(window=window, min_periods=1).std())
-    # The std of a single value is NaN (first cycle of each engine)
-    return df.fillna(0)
-
-
 def build_sequences(df, window_size=WINDOW_SIZE):
     """Sliding windows of one engine; the target is the RUL at the last cycle."""
     sequences = []
