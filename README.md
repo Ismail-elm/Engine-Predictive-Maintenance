@@ -14,12 +14,12 @@ An LSTM reads the last 30 cycles of sensor data and predicts the Remaining Usefu
 
 | LSTM, official test set | RMSE, actual RUL | RMSE, capped RUL |
 |:---|:---:|:---:|
-| Last cycle of each engine | **14.2 cycles** | 14.1 cycles |
-| All cycles | 45.9 cycles | 19.9 cycles |
+| Last cycle of each engine | **16.2 cycles** | 16.2 cycles |
+| All cycles | 44.3 cycles | 19.9 cycles |
 
 <p align="center"><img src="assets/predictions.png" width="520" alt="LSTM predictions versus actual RUL"></p>
 
-> The plot shows one prediction per engine at its last recorded cycle, on the 100 official test engines. The red line is a perfect prediction for a RUL capped at 140 cycles.
+> The plot shows one prediction per engine at its last recorded cycle, on the 100 official test engines. The red line is a perfect prediction for a RUL capped at 140 cycles. Over 8 trainings with different random seeds, the last-cycle RMSE is 16.4 ± 1.2 cycles.
 
 ## The signal
 
@@ -49,7 +49,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     T[(Training file<br/>100 engines)] -->|80 engines| TR[Train]
-    T -->|20 engines| V[Validation<br/>early stopping, RUL cap]
+    T -->|20 engines| V[Validation<br/>early stopping, RUL cap,<br/>Optuna tuning]
     O[(Official test file<br/>100 other engines)] --> TE[Final evaluation]
 ```
 

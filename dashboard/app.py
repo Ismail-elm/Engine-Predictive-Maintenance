@@ -107,7 +107,7 @@ if predict_clicked:
 
                     st.caption(
                         "Note: the model was trained with a RUL capped at 140 cycles, because wear "
-                        "is not visible earlier. Its predictions level off at around 125 cycles, "
+                        "is not visible earlier. Its predictions level off just below this cap, "
                         "so a value close to this level means \"little visible wear\", not an exact count."
                     )
 
