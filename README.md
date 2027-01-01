@@ -29,6 +29,12 @@ An LSTM reads the last 30 cycles of sensor data and predicts the Remaining Usefu
 
 > Wear is barely visible more than 140 cycles before failure, so the model is trained with a RUL capped at 140. The cap was compared with 90, 110, 125 and no cap on the validation engines.
 
+## Explainability
+
+<p align="center"><img src="assets/shap.png" width="680" alt="Most important sensors according to SHAP"></p>
+
+> SHAP values of the LSTM on the 100 test engines. The most important sensor is at the outlet of the high-pressure compressor, the component that degrades in FD001.
+
 ## Pipeline
 
 ```mermaid
@@ -37,11 +43,12 @@ flowchart LR
     B --> C[02<br/>Preprocessing]
     C --> D[03<br/>Modeling]
     D --> E[04<br/>Evaluation]
+    D --> X[05<br/>Explainability]
     D --> F{{LSTM + scaler}}
     D -.-> M[(MLflow<br/>tracking)]
     F --> G
     subgraph Docker Compose
-        G[FastAPI<br/>/predict] <--> H[Streamlit<br/>dashboard]
+        G[FastAPI<br/>/predict-history, /explain] <--> H[Streamlit<br/>demo]
     end
     I[/CSV, 30+ cycles/] --> H
 ```
@@ -53,7 +60,11 @@ flowchart LR
     O[(Official test file<br/>100 other engines)] --> TE[Final evaluation]
 ```
 
-## Dashboard
+## Demo
+
+<p align="center"><img src="assets/demo.png" width="620" alt="Demo: predicted RUL, evolution of the prediction and SHAP explanation"></p>
+
+Three example engines from the official test set are included, or you can upload your own CSV file.
 
 | Predicted RUL | Status |
 |:---:|:---|
@@ -67,7 +78,7 @@ flowchart LR
 docker compose up --build
 ```
 
-Open the dashboard at [localhost:8501](http://localhost:8501) and upload [`notebooks/demo_engine_34.csv`](notebooks/demo_engine_34.csv): a test engine close to failure (actual RUL: 7 cycles).
+Open the demo at [localhost:8501](http://localhost:8501) and choose an engine.
 
 <details>
 <summary>Without Docker</summary>
@@ -85,7 +96,7 @@ uvicorn api:app --reload
 ```
 
 ```bash
-# Terminal 2: dashboard
+# Terminal 2: demo
 streamlit run dashboard/app.py
 ```
 
@@ -98,20 +109,22 @@ streamlit run dashboard/app.py
 | Run the tests | `python -m pytest` |
 | Compare the MLflow runs | `mlflow ui --backend-store-uri sqlite:///mlflow.db` |
 
-To retrain everything, run the notebooks in order, from `01` to `04`.
+To retrain everything, run the notebooks in order, from `01` to `05`.
 
 ## Structure
 
 ```text
 ├── api/          FastAPI service
 ├── assets/       README figures
-├── dashboard/    Streamlit app
+├── dashboard/    Streamlit demo
 ├── data/raw/     NASA C-MAPSS FD001 files
-├── models/       LSTM and scaler
-├── notebooks/    01 exploration → 04 evaluation
+├── examples/     Engines of the demo
+├── models/       LSTM, scaler and SHAP reference
+├── notebooks/    01 exploration → 05 explainability
 ├── src/          Preprocessing functions
+├── streamlit_cloud/  Online demo
 ├── tests/        Automated tests
-└── compose.yaml  API + dashboard
+└── compose.yaml  API + demo
 ```
 
 ## Data

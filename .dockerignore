@@ -5,3 +5,5 @@
 !dashboard/requirements.txt
 !models/scaler.pkl
 !models/lstm_model.keras
+!models/shap_background.npy
+!examples/*.csv
