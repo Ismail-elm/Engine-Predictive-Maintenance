@@ -3,6 +3,10 @@
 **How many cycles does an aircraft engine have left before it fails?**
 An LSTM reads the last 30 cycles of sensor data and predicts the Remaining Useful Life (RUL).
 
+[![Try the online demo](https://img.shields.io/badge/Try_the_online_demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://engine-predictive-maintenance-ylqqq5w6sp5mqcngfar3fz.streamlit.app/)
+
+Three example engines included, nothing to install.
+
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?logo=tensorflow&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.138-009688?logo=fastapi&logoColor=white)
@@ -64,7 +68,7 @@ flowchart LR
 
 <p align="center"><img src="assets/demo.png" width="620" alt="Demo: predicted RUL, evolution of the prediction and SHAP explanation"></p>
 
-Three example engines from the official test set are included, or you can upload your own CSV file.
+[Open the demo](https://engine-predictive-maintenance-ylqqq5w6sp5mqcngfar3fz.streamlit.app/) and choose one of the three engines from the official test set, or upload your own CSV file. If the app is asleep, wake it up with the button on the page.
 
 | Predicted RUL | Status |
 |:---:|:---|
